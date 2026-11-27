@@ -1,44 +1,47 @@
-# Donnees initiales
+# Import du module json (slides 33, 47)
+import json
+
+# Données des étudiants : liste de tuples (slides 26 et 28)
 students = [
     (1000, "JOHN", "DOE", 14, 5),
     (2000, "BOB", "CARLTON", 7, 1),
-    (3000, "RAYNE", "SMITH", 13, 3)
+    (3000, "RAYANE", "SMITH", 13, 3),
 ]
-# Fonction B : Prend un float, retourne un booleen (Logique conditionnelle)
-def B(note: float) -> bool:n
-# Un etudiant est admis si sa note >= 10
-    if note >= 10:
-        return True
-    else:
-        return False
-# Fonction A : Prend une liste, retourne un objet JSON (liste de dictionnaires)
-def A(students: list) -> list:
-    resultats_json = []
+
+
+# Fonction avec typage des paramètres et du retour (slides 40 et 41)
+def B(note: float) -> bool:
+    # Opérateur rationnel >= (slide 34), retourne un booléen
+    return note >= 10
+
+
+def A(students: list) -> str:
+    # Liste de dictionnaires (slide 32)
+    resultats = []
+    # Boucle for sur la liste (slides 37 et 38)
     for etudiant in students:
-        mat = etudiant[0] # Extraction du matricule
-        note = etudiant[3] # Extraction de la note
-
-        est_admis = B(note)
-        resultat = "ADMIS" if est_admis else "AJOURNE"
-
-# Création de l'objet JSON pour cet etudiant
-        resultats_json.append({"mat": mat, "result": resultat})
-    return resultats_json
-
-# Fonction C : Appelle B et affiche les resultats
-def C(students: list):
-    for etudiant in students:
+        # Accès aux éléments d'un tuple par index (slide 28)
         mat = etudiant[0]
         note = etudiant[3]
-# Appel de B pour verifier la condition
+        # Condition if / else (slide 35), appel de B (slide 40)
         if B(note):
-            print(f"{mat}: ADMIS")
+            resultat = "ADMIS"
         else:
-            print(f"{mat}: AJOURNE")
+            resultat = "AJOURNE"
+        # Ajout dans une liste avec append (slide 27)
+        resultats.append({"mat": mat, "result": resultat})
+    # Encodage de la liste de dictionnaires en JSON avec json.dumps (slide 33)
+    return json.dumps(resultats)
 
-# Bloc d'exécution principal
+
+def C():
+    # Décodage du JSON retourné par A avec json.loads (slide 33)
+    resultats = json.loads(A(students))
+    # Boucle for et affichage avec print (slides 16, 37 et 38)
+    for r in resultats:
+        print(f"{r['mat']}: {r['result']}")
+
+
+# Point d'entrée du programme (slide 55)
 if __name__ == "__main__":
-    print("Resultat de la fonction A (JSON)")
-    print(A(students))
-    print("\n Résultat de la fonction C (Affichage)")
-    C(students)
+    C()
